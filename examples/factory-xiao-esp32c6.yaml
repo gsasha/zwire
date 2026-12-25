@@ -1,0 +1,86 @@
+# Generic factory image for ESP Web Tools 1-click installation on Seeed XIAO ESP32-C6.
+#
+# Security posture before adoption:
+# - factory_mode: true omits link_key so the UDP bridge is HARD-DISABLED in firmware (NO KEY)
+#   and no Wire switch is exposed. A factory unit cannot join or interfere with any Zwire mesh.
+# - Wi-Fi is provisioned strictly over USB-C (improv_serial); no unencrypted fallback AP or
+#   captive portal is enabled.
+# - api: and ota: are left unencrypted ONLY so ESPHome Dashboard can discover and adopt the
+#   freshly flashed unit via dashboard_import on your setup LAN; adopt immediately so your own
+#   API encryption key, OTA password, and 32-hex zwire_link_key are installed before deployment.
+
+esphome:
+  name: zwire-node
+  name_add_mac_suffix: true
+  friendly_name: "Zwire"
+  min_version: 2026.9.0
+  project:
+    name: "gsasha.zwire"
+    version: "1.0.0"
+  on_boot:
+    - priority: 800
+      then:
+        - output.turn_off: rf_switch_power
+        - output.turn_on: rf_antenna
+
+dashboard_import:
+  package_import_url: github://gsasha/zwire/examples/xiao-esp32c6.yaml@release-v1.0.0
+  import_full_config: false
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [zwire]
+
+esp32:
+  variant: esp32c6
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+  hardware_uart: USB_SERIAL_JTAG
+
+api:
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+
+wifi:
+  power_save_mode: none
+
+improv_serial:
+
+output:
+  - platform: gpio
+    pin: GPIO3
+    id: rf_switch_power
+  - platform: gpio
+    pin: GPIO14
+    id: rf_antenna
+
+zwire:
+  factory_mode: true
+  auto_flash: true
+  auto_provision: true
+  auto_enable: false
+
+binary_sensor:
+  - platform: template
+    name: "Z joined"
+    lambda: return zww::z_flag(zl::F_JOINED);
+  - platform: template
+    name: "Z image matches"
+    lambda: return zww::z_id() == Z_APP_ID;
+
+text_sensor:
+  - platform: template
+    name: "Z state"
+    update_interval: 5s
+    lambda: return std::string(zwf::state);
+  - platform: template
+    name: "Zwire status"
+    update_interval: 5s
+    lambda: return zww::status_line();

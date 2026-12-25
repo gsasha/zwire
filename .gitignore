@@ -1,0 +1,7 @@
+esphome/zwire_z_blob.h
+examples/secrets.yaml
+.esphome/
+zchip/build/
+zchip/managed_components/
+zchip/dependencies.lock
+__pycache__/

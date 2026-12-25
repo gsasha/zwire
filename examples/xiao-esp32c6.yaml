@@ -1,0 +1,104 @@
+# Example Zwire configuration for a Seeed XIAO ESP32-C6 two-chip pair.
+# Z firmware is bundled inside the zwire external component and embedded into W's flash
+# (no network downloads during compile or at runtime).
+
+substitutions:
+  name: zwire-node-1
+  friendly_name: "Zwire Node 1"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  min_version: 2026.9.0
+  on_boot:
+    - priority: 800
+      then:
+        - output.turn_off: rf_switch_power   # LOW = RF switch powered (XIAO ESP32-C6)
+        - output.turn_on: rf_antenna         # HIGH = external U.FL antenna
+
+external_components:
+  - source: github://gsasha/zwire@release-v1.0.0
+    components: [zwire]
+
+esp32:
+  variant: esp32c6
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+  hardware_uart: USB_SERIAL_JTAG   # keep UART0 free for the D6/D7 data link to Z
+
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: !secret zwire_api_key
+
+ota:
+  - platform: esphome
+    password: !secret zwire_ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none
+
+output:
+  - platform: gpio
+    pin: GPIO3
+    id: rf_switch_power
+  - platform: gpio
+    pin: GPIO14
+    id: rf_antenna
+
+zwire:
+  link_key: !secret zwire_link_key   # 32 hex chars, shared across all Zwire bridges
+  peers: []                          # [] = auto-discover on VLAN; or ["10.0.0.10", "zwire-2.local"]
+  auto_flash: true                   # automatically update Z when W updates
+  auto_provision: true               # automatically format blank/factory Z on first boot
+  auto_enable: true                  # bring bridge up automatically after power loss
+  # prefer_rssi: -75                 # optional: drop weak radio control frames (< -75 dBm) while wire is up
+  # drop_peer_radio: true            # optional: drop over-the-air frames from active Zwire peers while wire is up
+  # split_channel: 20                # optional: retune this unit's radio to ch 20 while wire is up
+
+switch:
+  - platform: template
+    name: "Wire"
+    lambda: return zww::z_flag(zl::F_ENABLE);
+    turn_on_action:
+      - lambda: zww::ctrl(zl::OP_ENABLE, 1);
+    turn_off_action:
+      - lambda: zww::ctrl(zl::OP_ENABLE, 0);
+
+binary_sensor:
+  - platform: template
+    name: "Wire link"
+    lambda: return zww::link_ok();
+  - platform: template
+    name: "Z joined"
+    lambda: return zww::z_flag(zl::F_JOINED);
+  - platform: template
+    name: "Z image matches"
+    lambda: return zww::z_id() == Z_APP_ID;
+
+text_sensor:
+  - platform: template
+    name: "Z state"
+    update_interval: 5s
+    lambda: return std::string(zwf::state);
+  - platform: template
+    name: "Zwire status"
+    update_interval: 5s
+    lambda: return zww::status_line();
+  - platform: template
+    name: "Zwire hear"
+    update_interval: 5s
+    lambda: return std::string(zww::g_hear);
+
+text:
+  - platform: template
+    name: "Z command"
+    mode: text
+    optimistic: true
+    set_action:
+      - lambda: zww::shell(x.c_str());

@@ -1,0 +1,16 @@
+{
+  "name": "Zwire (Seeed XIAO ESP32-C6)",
+  "version": "__VERSION__",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C6",
+      "parts": [
+        {
+          "path": "firmware/zwire-xiao-c6.factory.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
