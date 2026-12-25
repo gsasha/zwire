@@ -24,7 +24,7 @@ esphome:
         - output.turn_on: rf_antenna
 
 dashboard_import:
-  package_import_url: github://gsasha/zwire/examples/xiao-esp32c6.yaml@release-v1.0.0
+  package_import_url: github://gsasha/zwire/examples/xiao-esp32c6.yaml@release-v0.1.0
   import_full_config: false
 
 external_components:

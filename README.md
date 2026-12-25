@@ -43,7 +43,7 @@ Release tags (`release-v*`, published automatically by CI) commit the built `zwi
 
 ```yaml
 external_components:
-  - source: github://gsasha/zwire@release-v1.0.0
+  - source: github://gsasha/zwire@release-v0.1.0
     components: [zwire]
 
 zwire:
