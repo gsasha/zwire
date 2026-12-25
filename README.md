@@ -65,6 +65,18 @@ See [examples/xiao-esp32c6.yaml](examples/xiao-esp32c6.yaml) for a full runnable
 ```
 Builds `zchip/` reproducibly inside `espressif/idf:v5.5` and generates `esphome/zwire_z_blob.h`. Point your YAML at it with `z_blob_path: ./esphome/zwire_z_blob.h`.
 
+## Joining Your Zigbee Network
+
+Each Zwire unit's **Z** chip is a standard Zigbee 3.0 router and must be paired to your Zigbee network **before** moving the remote unit out of radio range:
+
+1. **Confirm Z is running:** After flashing and adopting W (with the same `zwire_link_key` on both units), wait for `Z state` in Home Assistant to read `RUN: Z has our firmware` (or `RUN: Z flashed and running`).
+2. **Pair both units in radio range:** Place both units within radio range of your Zigbee coordinator (or an existing router) and open **Permit Join** in Zigbee2MQTT or ZHA.
+   - Z automatically retries network steering every 15 s while unjoined (or press **Z reboot** in Home Assistant to trigger steering immediately).
+   - Wait until **`Z joined`** turns **ON** on both units and both appear as routers in Zigbee2MQTT/ZHA (model `zwire-z`; a generic/minimal router definition is expected).
+   - Close **Permit Join** once both units have joined.
+3. **Move the remote unit to its target location:** Unplug the far unit and install it in the remote zone (basement, garage, shed, etc.). Z preserves its Zigbee network credentials and short address in NVS across power cycles.
+4. **Verify the bridge is live:** In Home Assistant, confirm both units show **`Wire`** ON, **`Wire link`** ON, and `peers=1(...)` in **`Zwire status`**. Once traffic crosses the bridge, **`Wire transit frames`** increments on both ends.
+
 ## Security & Networking
 
 - **Transport:** UDP port `6710` encrypted and authenticated with hardware-accelerated **AES-128-GCM** (`<psa/crypto.h>`, 128-bit auth tag, 20-byte AAD, 96-bit `boot_id || tx_ctr` nonce).
