@@ -1,6 +1,12 @@
+<p align="left">
+  <img src="assets/zwire-z.png" alt="Zwire" width="84" align="left" hspace="14" vspace="4">
+</p>
+
 # Zwire — Two-Chip ESP32-C6 Zigbee-over-Wi-Fi Bridge
 
 Zwire connects physically isolated Zigbee zones (such as a concrete basement, detached garage, or yard) back to your main Zigbee mesh over Wi-Fi/LAN — keeping **one PAN ID, one coordinator, and one Zigbee2MQTT/ZHA mesh**.
+
+<br clear="left"/>
 
 ## Why two ESP32-C6 chips per unit?
 
