@@ -325,7 +325,7 @@ static bool on_signal(const ezb_app_signal_t *sig) {
 }
 
 static void add_endpoint(void) {
-  static const char manufacturer[] = "\x07" "domatic";  // ZCL strings: length byte first
+  static const char manufacturer[] = "\x05" "Zwire";  // ZCL strings: length byte first
   static const char model[] = "\x07" "zwire-z";
   ezb_af_device_desc_t dev = ezb_af_create_device_desc();
   ezb_zha_on_off_light_config_t cfg = EZB_ZHA_ON_OFF_LIGHT_CONFIG();
