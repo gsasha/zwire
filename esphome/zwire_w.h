@@ -1244,7 +1244,7 @@ static void start(const char *peers_csv, const char *key_hex, int lqi) {
   xTaskCreate(diag_task, "zw_diag", 4096, nullptr, 3, nullptr);
   xTaskCreate(alive_task, "zw_alive", 2048, nullptr, 3, nullptr);
   xTaskCreate(linktest_task, "zw_ltest", 4096, nullptr, 4, nullptr);
-  xTaskCreate(supervisor_task, "zw_sup", 8192, nullptr, 2, nullptr);
+  xTaskCreate(supervisor_task, "zw_sup", 8192, nullptr, 4, nullptr);
 }
 
 // ---- what the YAML reads ---------------------------------------------------------------------------------------------

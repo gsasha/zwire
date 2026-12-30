@@ -27,6 +27,7 @@ void __real_ezb_plat_radio_transmit_done(ezb_radio_frame_t *frame, ezb_radio_fra
 namespace {
 
 constexpr uint32_t LINK_TIMEOUT_MS = 6000;  // no PEER from W for this long: the link is down
+constexpr uint8_t D1_LOW_TICKS = 5;         // 500 ms continuous low (at 100 ms shim_tick) before D1 is down
 constexpr uint32_t TX_DEADLINE_MS = 700;    // W's answer to a unicast WIRE_OUT; after it: no ack
 // What the wire reports to the stack as received signal strength. The stack derives a neighbour's link cost from RSSI
 // (docs/routing-research.md): -60 was cost 4, beaten by ordinary radio neighbours; -10 is the best cost.
@@ -47,6 +48,7 @@ std::atomic<bool> g_deaf{false}, g_enabled{false}, g_isolate{false};
 std::atomic<uint8_t> g_peer_n{0};
 std::atomic<uint32_t> g_peer_slot[zl::MAX_PEERS];  // packed: low 16 = short_addr, bits 16..23 = PeerEntry.flags
 std::atomic<uint32_t> g_last_peer{0};
+std::atomic<bool> g_d1_ok{false};
 std::atomic<uint32_t> g_stat[64];
 int g_lqi = 60;
 int g_d1 = 1;
@@ -66,7 +68,7 @@ struct TxItem {
 };
 
 uint32_t now_ms() { return (uint32_t) (esp_timer_get_time() / 1000); }
-bool link_up() { return g_peer_n > 0 && (now_ms() - g_last_peer) < LINK_TIMEOUT_MS && gpio_get_level((gpio_num_t) g_d1); }
+bool link_up() { return g_peer_n > 0 && g_last_peer != 0 && (now_ms() - g_last_peer) < LINK_TIMEOUT_MS && g_d1_ok.load(); }
 bool is_peer(uint16_t addr) {
   if (addr >= 0xFFF8) return false;
   uint8_t n = g_peer_n;
@@ -573,6 +575,7 @@ extern "C" void __wrap_ezb_plat_radio_receive_done(ezb_radio_frame_t *frame, ezb
 void shim_init(shim_send_t send, int d1_gpio) {
   g_send = send;
   g_d1 = d1_gpio;
+  g_d1_ok = gpio_get_level((gpio_num_t) g_d1) != 0;
   g_txq = xQueueCreate(8, sizeof(TxItem));
   g_injq = xQueueCreate(32, sizeof(InjItem));
   g_doneq = xQueueCreate(4, sizeof(Done));
@@ -591,7 +594,7 @@ void shim_set_peers(const zl::PeerEntry *peers, uint8_t count) {
   g_last_peer = now_ms();
 }
 void shim_wire_in(uint8_t lqi, const uint8_t *psdu, uint8_t len) {
-  if (!g_enabled || len > 127) return;
+  if (!g_enabled || !g_d1_ok.load() || len > 127) return;
   note_transit(psdu, len);
   InjItem ij;
   ij.len = len;
@@ -662,13 +665,33 @@ uint8_t shim_prefer_rssi() { return g_prefer_rssi; }
 void shim_set_drop_peer(bool on) { g_drop_peer = on; }
 bool shim_drop_peer() { return g_drop_peer; }
 void shim_tick() {
+  static uint8_t s_d1_low_ticks = 0;
+  static bool s_paused = false;
   keep_route();
-  bool lost = !gpio_get_level((gpio_num_t) g_d1) || (now_ms() - g_last_peer) >= LINK_TIMEOUT_MS;
-  if (lost && (g_enabled || g_deaf || g_isolate)) {
-    g_enabled = false;
-    g_deaf = false;
-    g_isolate = false;
-    ESP_LOGW("zwire", "kill switch: wire, deaf and isolate off (W not forwarding)");
+  bool d1_raw = gpio_get_level((gpio_num_t) g_d1) != 0;
+  if (d1_raw) {
+    s_d1_low_ticks = 0;
+    g_d1_ok = true;
+  } else {
+    if (s_d1_low_ticks < 255) s_d1_low_ticks++;
+    if (s_d1_low_ticks >= D1_LOW_TICKS) g_d1_ok = false;
+  }
+  uint32_t peer_age = g_last_peer ? (now_ms() - g_last_peer) : LINK_TIMEOUT_MS;
+  bool lost = !g_d1_ok.load() || peer_age >= LINK_TIMEOUT_MS;
+  if (lost) {
+    if (g_deaf || g_isolate || (g_enabled && !s_paused)) {
+      g_deaf = false;
+      g_isolate = false;
+      s_paused = g_enabled.load();
+      ESP_LOGW("zwire", "kill switch: wire paused, deaf/isolate off (d1=%d low_ticks=%u peer_age=%lums)",
+               (int) d1_raw, (unsigned) s_d1_low_ticks, (unsigned long) peer_age);
+    }
+  } else if (s_paused) {
+    s_paused = false;
+    if (g_enabled) {
+      ESP_LOGI("zwire", "link recovered: wire active again (d1=%d peer_age=%lums)",
+               (int) d1_raw, (unsigned long) peer_age);
+    }
   }
   split_tick();
 }
