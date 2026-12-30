@@ -134,6 +134,7 @@ jobs:
         run: |
           mkdir -p site/firmware
           cp web/index.html web/manifest.json assets/zwire-z.png site/
+          cp -r docs/images site/images
           cp dist/zwire-xiao-c6.factory.bin site/firmware/zwire-xiao-c6.factory.bin
           sed -i "s/__VERSION__/${{ inputs.tag || github.ref_name }}/g" site/manifest.json
 

@@ -15,6 +15,11 @@
     .card { border: 1px solid #d0d7de; border-radius: 10px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; background: #f6f8fa; }
     code { background: #eaeef2; padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.92em; }
     .warn { border-left: 4px solid #d29922; padding-left: 0.9rem; color: #574600; }
+    .hw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0.75rem 0 1rem; }
+    .hw-grid figure { margin: 0; }
+    .hw-grid img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; border: 1px solid #d0d7de; display: block; }
+    .hw-grid figcaption { font-size: 0.85rem; color: #57606a; margin-top: 0.3rem; }
+    @media (max-width: 560px) { .hw-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -41,6 +46,29 @@
       <li>Adopt the device in ESPHome Dashboard <strong>immediately</strong> on a trusted setup LAN: until adopted, the factory image keeps the UDP bridge hard-disabled (<code>NO KEY</code>), but ESPHome <code>api:</code> and <code>ota:</code> are unauthenticated so Dashboard can adopt it — <strong>anyone on that Wi-Fi network can control or reflash the unit until adoption installs your API encryption key, OTA password, and 32-hex <code>zwire_link_key</code></strong>.</li>
       <li>Wait ~60 s for W to auto-provision Z, open Zigbee Permit Join on your coordinator, and turn on the <strong>Wire</strong> switch on all Zwire bridges.</li>
     </ol>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;font-size:1.15rem;">Hardware Setup (No-PCB Stacked Build)</h2>
+    <div class="hw-grid">
+      <figure>
+        <img src="./images/08-installed-in-action.jpg" alt="Wall-mounted Zwire unit powered via W USB-C with two spaced U.FL antennas">
+        <figcaption>Installed unit — single USB-C cable into W, antennas ~90° apart</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/05-stacked-boards.jpg" alt="Stacked Seeed XIAO ESP32-C6 pair with Z on top and W on bottom">
+        <figcaption>Stacked XIAO ESP32-C6 pair (Z on top, W on bottom)</figcaption>
+      </figure>
+    </div>
+    <ul>
+      <li>Remove the long leg of <strong>pin 3 (<code>3V3</code>)</strong> on the <code>5V</code>–<code>D7</code> header so the two 3.3 V regulators never connect.</li>
+      <li>Trim the long legs of <strong><code>D4</code> and <code>D5</code></strong> short on the <code>D0</code>–<code>D6</code> header and jumper them on <code>Z</code>'s underside to <code>EN</code> (reset) and <code>BOOT</code>.</li>
+      <li>Stack <code>Z</code> on top of <code>W</code> with both USB-C ports aligned, and power/flash <strong><code>W</code> (bottom board) only</strong>.</li>
+      <li>Route the two U.FL coax pigtails out opposite sides and keep the adhesive 2.4 GHz antennas at least ~10 cm apart.</li>
+    </ul>
+    <p style="margin-bottom:0;">
+      <a href="https://github.com/gsasha/zwire/blob/main/docs/hardware.md">Full 8-photo build guide</a>
+    </p>
   </div>
 </body>
 </html>

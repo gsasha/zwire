@@ -11,7 +11,11 @@ Zwire connects physically isolated Zigbee zones (such as a concrete basement, de
 ## Getting Started
 
 ### 1. Wire the two boards
-Connect two **Seeed XIAO ESP32-C6** boards (`Z` and `W`) per the [Hardware & Wiring guide](docs/hardware.md). Never join `3V3`, and power/flash through **W's USB-C port only**.
+Stack two **Seeed XIAO ESP32-C6** boards (`Z` on top, `W` on bottom) per the illustrated [Hardware Setup & Wiring guide](docs/hardware.md) — remove the `3V3` pin, trim `D4`/`D5` and jumper them to `Z`'s back `EN`/`BOOT` pads, space the two U.FL antennas ~10 cm apart, and power/flash through **W's USB-C port only**.
+
+| Zwire in action (wall-mounted, antennas ~90° apart) | Stacked XIAO ESP32-C6 pair (`Z` on `W`) |
+| :---: | :---: |
+| ![Zwire installed on a wall with single USB-C power into W and two spaced U.FL antennas](docs/images/08-installed-in-action.jpg) | ![Completed stacked XIAO ESP32-C6 pair with Z on top, W on the bottom, and both USB-C ports aligned](docs/images/05-stacked-boards.jpg) |
 
 ### 2. Flash & adopt W
 
@@ -44,5 +48,5 @@ Pair every unit **in radio range** before moving the remote unit to its target l
 
 ## Documentation
 
-- [Hardware & Wiring](docs/hardware.md) — pinout table, power rules, and building Z from source.
+- [Hardware Setup & Wiring](docs/hardware.md) — 8-photo stacked XIAO build guide, pinout table, power rules, and building Z from source.
 - [Design & Performance](docs/design.md) — two-chip architecture, AES-128-GCM transport & anti-replay, same-channel routing (`prefer_rssi` / `drop_peer_radio`), channel split, and soak/field measurements.
