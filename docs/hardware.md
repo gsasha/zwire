@@ -9,17 +9,23 @@ This guide shows the **no-PCB stacked-header build** — stacking both boards di
 
 ![Zwire installed on a wall with single USB-C power into W and two spaced U.FL antennas](images/08-installed-in-action.jpg)
 
+> **Optional PCB & enclosure route:** If you prefer a soldering-iron-only bare carrier PCB (zero jumpers, zero back-wire routing) and a 3D-printed snap-fit case, see [`zwire-xiao-2x`](../hardware/zwire-xiao-2x/README.md) (`C6+C6` / `S3+C6`), [`zwire-xiao-2x-c3`](../hardware/zwire-xiao-2x-c3/README.md) (`C3+C6`), and [`hardware/enclosures/`](../hardware/enclosures/README.md).
+
 ---
 
 ## Parts List
 
 ![Zwire parts layout: two XIAO ESP32-C6 boards, two 7-pin headers, two U.FL antennas, hookup wire, and round container](images/01-parts.jpg)
 
-- **2× Seeed Studio XIAO ESP32-C6** (`W` = Wi-Fi supervisor, `Z` = Zigbee router)
+- **2× [Seeed Studio XIAO ESP32-C6](https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html?sensecap_affiliate=JN3kD6Q&referring_service=link)** (`W` = Wi-Fi supervisor, `Z` = Zigbee router)
 - **2× 7-pin `2.54 mm` male pin headers** (included with the XIAO boards)
-- **2× external 2.4 GHz U.FL adhesive PCB antennas**
+- **2× [external 2.4 GHz U.FL adhesive PCB antennas](https://www.seeedstudio.com/2-4GHz-FPC-Antenna-1-16dBi-for-XIAO-ESP32S3-p-6440.html?sensecap_affiliate=JN3kD6Q&referring_service=link)**
 - **2× short insulated hookup wires** (~15–20 mm, 26–30 AWG) for `Z`'s back-side `EN` and `BOOT` pads
 - **1× small non-conductive enclosure** (shown: a small clear round PP screw-top container)
+
+More modules and cables: [Seeed XIAO Series & Accessories](https://www.seeedstudio.com/XIAO-Series-and-accessories.html?sensecap_affiliate=JN3kD6Q&referring_service=link).
+
+> *Disclosure: The Seeed Studio links above are affiliate links — ordering through them costs nothing extra and helps fund Zwire development.*
 
 ---
 

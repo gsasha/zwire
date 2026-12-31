@@ -1,0 +1,3 @@
+Designator,MPN / Value,Package,Quantity,Seeed SKU / LCSC,Notes
+U1,XIAO-ESP32C6,XIAO_SMD_14P,1,Seeed:113991254,W supervisor (XIAO ESP32-C6 113991254; also fits S3 113991114; use zwire-xiao-2x-c3 for C3)
+U2,XIAO-ESP32C6,XIAO_ESP32C6_SMD_16P,1,Seeed:113991254,"Z dedicated Zigbee router (Seeed XIAO ESP32-C6, SKU 113991254; EN/BOOT PTH wells)"

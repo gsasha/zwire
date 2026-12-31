@@ -1,0 +1,1545 @@
+{
+  "board_w": 50.0,
+  "board_h": 24.0,
+  "corner_r": 1.5,
+  "components": [
+    {
+      "ref": "H1",
+      "value": "M2",
+      "footprint": "MountingHole:MountingHole_2.2mm_M2",
+      "lcsc": "",
+      "seeed_sku": "",
+      "mfr_pn": "M2_NPTH",
+      "description": "M2 mounting hole (2.2 mm drill, 4.0 mm keepout)",
+      "jlcpcb_tier": "Mech",
+      "pins": {},
+      "x": 2.6,
+      "y": 2.6,
+      "rot": 0.0,
+      "side": "top",
+      "in_bom": false,
+      "in_pos": false,
+      "cpl_rot_offset": 0.0,
+      "cpl_dx": 0.0,
+      "cpl_dy": 0.0
+    },
+    {
+      "ref": "H2",
+      "value": "M2",
+      "footprint": "MountingHole:MountingHole_2.2mm_M2",
+      "lcsc": "",
+      "seeed_sku": "",
+      "mfr_pn": "M2_NPTH",
+      "description": "M2 mounting hole (2.2 mm drill, 4.0 mm keepout)",
+      "jlcpcb_tier": "Mech",
+      "pins": {},
+      "x": 47.4,
+      "y": 2.6,
+      "rot": 0.0,
+      "side": "top",
+      "in_bom": false,
+      "in_pos": false,
+      "cpl_rot_offset": 0.0,
+      "cpl_dx": 0.0,
+      "cpl_dy": 0.0
+    },
+    {
+      "ref": "H3",
+      "value": "M2",
+      "footprint": "MountingHole:MountingHole_2.2mm_M2",
+      "lcsc": "",
+      "seeed_sku": "",
+      "mfr_pn": "M2_NPTH",
+      "description": "M2 mounting hole (2.2 mm drill, 4.0 mm keepout)",
+      "jlcpcb_tier": "Mech",
+      "pins": {},
+      "x": 2.6,
+      "y": 21.4,
+      "rot": 0.0,
+      "side": "top",
+      "in_bom": false,
+      "in_pos": false,
+      "cpl_rot_offset": 0.0,
+      "cpl_dx": 0.0,
+      "cpl_dy": 0.0
+    },
+    {
+      "ref": "H4",
+      "value": "M2",
+      "footprint": "MountingHole:MountingHole_2.2mm_M2",
+      "lcsc": "",
+      "seeed_sku": "",
+      "mfr_pn": "M2_NPTH",
+      "description": "M2 mounting hole (2.2 mm drill, 4.0 mm keepout)",
+      "jlcpcb_tier": "Mech",
+      "pins": {},
+      "x": 47.4,
+      "y": 21.4,
+      "rot": 0.0,
+      "side": "top",
+      "in_bom": false,
+      "in_pos": false,
+      "cpl_rot_offset": 0.0,
+      "cpl_dx": 0.0,
+      "cpl_dy": 0.0
+    },
+    {
+      "ref": "U1",
+      "value": "XIAO-W",
+      "footprint": "Seeed_XIAO:XIAO_SMD_14P",
+      "lcsc": "",
+      "seeed_sku": "113991254",
+      "mfr_pn": "XIAO-ESP32C6",
+      "description": "W supervisor (XIAO ESP32-C6 113991254; also fits S3 113991114; use zwire-xiao-2x-c3 for C3)",
+      "jlcpcb_tier": "DIY/OPL",
+      "pins": {
+        "1": "ALIVE",
+        "2": "D1_EN",
+        "5": "Z_RST",
+        "6": "Z_BOOT",
+        "7": "DATA_Z2W",
+        "8": "DATA_W2Z",
+        "9": "DIAG_Z2W",
+        "10": "DIAG_W2Z",
+        "13": "GND",
+        "14": "VBUS"
+      },
+      "x": 14.5,
+      "y": 11.5,
+      "rot": 0.0,
+      "side": "top",
+      "in_bom": true,
+      "in_pos": true,
+      "cpl_rot_offset": 0.0,
+      "cpl_dx": 0.0,
+      "cpl_dy": 0.0
+    },
+    {
+      "ref": "U2",
+      "value": "XIAO-Z",
+      "footprint": "Seeed_XIAO:XIAO_ESP32C6_SMD_16P",
+      "lcsc": "",
+      "seeed_sku": "113991254",
+      "mfr_pn": "XIAO-ESP32C6",
+      "description": "Z dedicated Zigbee router (Seeed XIAO ESP32-C6, SKU 113991254; EN/BOOT PTH wells)",
+      "jlcpcb_tier": "DIY/OPL",
+      "pins": {
+        "1": "ALIVE",
+        "2": "D1_EN",
+        "7": "DATA_Z2W",
+        "8": "DATA_W2Z",
+        "9": "DIAG_Z2W",
+        "10": "DIAG_W2Z",
+        "13": "GND",
+        "14": "VBUS",
+        "17": "Z_RST",
+        "21": "Z_BOOT"
+      },
+      "x": 35.5,
+      "y": 11.5,
+      "rot": 0.0,
+      "side": "top",
+      "in_bom": true,
+      "in_pos": true,
+      "cpl_rot_offset": 0.0,
+      "cpl_dx": 0.0,
+      "cpl_dy": 0.0
+    },
+    {
+      "ref": "TP1",
+      "value": "5V",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "lcsc": "",
+      "seeed_sku": "",
+      "mfr_pn": "TESTPAD",
+      "description": "Bottom probe pad: 5V (VBUS)",
+      "jlcpcb_tier": "Mech",
+      "pins": {
+        "1": "VBUS"
+      },
+      "x": 21.19,
+      "y": 21.2,
+      "rot": 0.0,
+      "side": "bottom",
+      "in_bom": false,
+      "in_pos": false,
+      "cpl_rot_offset": 0.0,
+      "cpl_dx": 0.0,
+      "cpl_dy": 0.0
+    },
+    {
+      "ref": "TP2",
+      "value": "GND",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "lcsc": "",
+      "seeed_sku": "",
+      "mfr_pn": "TESTPAD",
+      "description": "Bottom probe pad: GND (GND)",
+      "jlcpcb_tier": "Mech",
+      "pins": {
+        "1": "GND"
+      },
+      "x": 23.73,
+      "y": 21.2,
+      "rot": 0.0,
+      "side": "bottom",
+      "in_bom": false,
+      "in_pos": false,
+      "cpl_rot_offset": 0.0,
+      "cpl_dx": 0.0,
+      "cpl_dy": 0.0
+    },
+    {
+      "ref": "TP3",
+      "value": "Z_TX",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "lcsc": "",
+      "seeed_sku": "",
+      "mfr_pn": "TESTPAD",
+      "description": "Bottom probe pad: Z_TX (DATA_Z2W)",
+      "jlcpcb_tier": "Mech",
+      "pins": {
+        "1": "DATA_Z2W"
+      },
+      "x": 26.27,
+      "y": 21.2,
+      "rot": 0.0,
+      "side": "bottom",
+      "in_bom": false,
+      "in_pos": false,
+      "cpl_rot_offset": 0.0,
+      "cpl_dx": 0.0,
+      "cpl_dy": 0.0
+    },
+    {
+      "ref": "TP4",
+      "value": "Z_RX",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "lcsc": "",
+      "seeed_sku": "",
+      "mfr_pn": "TESTPAD",
+      "description": "Bottom probe pad: Z_RX (DATA_W2Z)",
+      "jlcpcb_tier": "Mech",
+      "pins": {
+        "1": "DATA_W2Z"
+      },
+      "x": 28.81,
+      "y": 21.2,
+      "rot": 0.0,
+      "side": "bottom",
+      "in_bom": false,
+      "in_pos": false,
+      "cpl_rot_offset": 0.0,
+      "cpl_dx": 0.0,
+      "cpl_dy": 0.0
+    }
+  ],
+  "pads": [
+    {
+      "ref": "H1",
+      "num": "",
+      "idx": 0,
+      "net": "",
+      "x": 2.6,
+      "y": 2.6,
+      "sx": 2.2,
+      "sy": 2.2,
+      "ptype": "np_thru_hole",
+      "shape": "circle",
+      "drill_x": 2.2,
+      "drill_y": 2.2,
+      "layers": [
+        "*.Cu",
+        "*.Mask"
+      ]
+    },
+    {
+      "ref": "H2",
+      "num": "",
+      "idx": 0,
+      "net": "",
+      "x": 47.4,
+      "y": 2.6,
+      "sx": 2.2,
+      "sy": 2.2,
+      "ptype": "np_thru_hole",
+      "shape": "circle",
+      "drill_x": 2.2,
+      "drill_y": 2.2,
+      "layers": [
+        "*.Cu",
+        "*.Mask"
+      ]
+    },
+    {
+      "ref": "H3",
+      "num": "",
+      "idx": 0,
+      "net": "",
+      "x": 2.6,
+      "y": 21.4,
+      "sx": 2.2,
+      "sy": 2.2,
+      "ptype": "np_thru_hole",
+      "shape": "circle",
+      "drill_x": 2.2,
+      "drill_y": 2.2,
+      "layers": [
+        "*.Cu",
+        "*.Mask"
+      ]
+    },
+    {
+      "ref": "H4",
+      "num": "",
+      "idx": 0,
+      "net": "",
+      "x": 47.4,
+      "y": 21.4,
+      "sx": 2.2,
+      "sy": 2.2,
+      "ptype": "np_thru_hole",
+      "shape": "circle",
+      "drill_x": 2.2,
+      "drill_y": 2.2,
+      "layers": [
+        "*.Cu",
+        "*.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "1",
+      "idx": 0,
+      "net": "ALIVE",
+      "x": 6.4175,
+      "y": 3.88,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "2",
+      "idx": 1,
+      "net": "D1_EN",
+      "x": 6.4175,
+      "y": 6.42,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "3",
+      "idx": 2,
+      "net": "",
+      "x": 6.4175,
+      "y": 8.96,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "4",
+      "idx": 3,
+      "net": "",
+      "x": 6.4175,
+      "y": 11.5,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "5",
+      "idx": 4,
+      "net": "Z_RST",
+      "x": 6.4175,
+      "y": 14.04,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "6",
+      "idx": 5,
+      "net": "Z_BOOT",
+      "x": 6.4175,
+      "y": 16.58,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "7",
+      "idx": 6,
+      "net": "DATA_Z2W",
+      "x": 6.4175,
+      "y": 19.12,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "8",
+      "idx": 7,
+      "net": "DATA_W2Z",
+      "x": 22.5825,
+      "y": 19.12,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "9",
+      "idx": 8,
+      "net": "DIAG_Z2W",
+      "x": 22.5825,
+      "y": 16.58,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "10",
+      "idx": 9,
+      "net": "DIAG_W2Z",
+      "x": 22.5825,
+      "y": 14.04,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "11",
+      "idx": 10,
+      "net": "",
+      "x": 22.5825,
+      "y": 11.5,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "12",
+      "idx": 11,
+      "net": "",
+      "x": 22.5825,
+      "y": 8.96,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "13",
+      "idx": 12,
+      "net": "GND",
+      "x": 22.5825,
+      "y": 6.42,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U1",
+      "num": "14",
+      "idx": 13,
+      "net": "VBUS",
+      "x": 22.5825,
+      "y": 3.88,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "1",
+      "idx": 0,
+      "net": "ALIVE",
+      "x": 27.4175,
+      "y": 3.88,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "2",
+      "idx": 1,
+      "net": "D1_EN",
+      "x": 27.4175,
+      "y": 6.42,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "3",
+      "idx": 2,
+      "net": "",
+      "x": 27.4175,
+      "y": 8.96,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "4",
+      "idx": 3,
+      "net": "",
+      "x": 27.4175,
+      "y": 11.5,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "5",
+      "idx": 4,
+      "net": "",
+      "x": 27.4175,
+      "y": 14.04,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "6",
+      "idx": 5,
+      "net": "",
+      "x": 27.4175,
+      "y": 16.58,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "7",
+      "idx": 6,
+      "net": "DATA_Z2W",
+      "x": 27.4175,
+      "y": 19.12,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "8",
+      "idx": 7,
+      "net": "DATA_W2Z",
+      "x": 43.5825,
+      "y": 19.12,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "9",
+      "idx": 8,
+      "net": "DIAG_Z2W",
+      "x": 43.5825,
+      "y": 16.58,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "10",
+      "idx": 9,
+      "net": "DIAG_W2Z",
+      "x": 43.5825,
+      "y": 14.04,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "11",
+      "idx": 10,
+      "net": "",
+      "x": 43.5825,
+      "y": 11.5,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "12",
+      "idx": 11,
+      "net": "",
+      "x": 43.5825,
+      "y": 8.96,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "13",
+      "idx": 12,
+      "net": "GND",
+      "x": 43.5825,
+      "y": 6.42,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "14",
+      "idx": 13,
+      "net": "VBUS",
+      "x": 43.5825,
+      "y": 3.88,
+      "sx": 2.75,
+      "sy": 2.0,
+      "ptype": "smd",
+      "shape": "roundrect",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "F.Cu",
+        "F.Paste",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "17",
+      "idx": 14,
+      "net": "Z_RST",
+      "x": 34.1991,
+      "y": 5.3985,
+      "sx": 1.9,
+      "sy": 1.9,
+      "ptype": "thru_hole",
+      "shape": "circle",
+      "drill_x": 1.3,
+      "drill_y": 1.3,
+      "layers": [
+        "*.Cu",
+        "*.Mask"
+      ]
+    },
+    {
+      "ref": "U2",
+      "num": "21",
+      "idx": 15,
+      "net": "Z_BOOT",
+      "x": 34.1991,
+      "y": 10.4785,
+      "sx": 1.9,
+      "sy": 1.9,
+      "ptype": "thru_hole",
+      "shape": "circle",
+      "drill_x": 1.3,
+      "drill_y": 1.3,
+      "layers": [
+        "*.Cu",
+        "*.Mask"
+      ]
+    },
+    {
+      "ref": "TP1",
+      "num": "1",
+      "idx": 0,
+      "net": "VBUS",
+      "x": 21.19,
+      "y": 21.2,
+      "sx": 1.5,
+      "sy": 1.5,
+      "ptype": "smd",
+      "shape": "circle",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "ref": "TP2",
+      "num": "1",
+      "idx": 0,
+      "net": "GND",
+      "x": 23.73,
+      "y": 21.2,
+      "sx": 1.5,
+      "sy": 1.5,
+      "ptype": "smd",
+      "shape": "circle",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "ref": "TP3",
+      "num": "1",
+      "idx": 0,
+      "net": "DATA_Z2W",
+      "x": 26.27,
+      "y": 21.2,
+      "sx": 1.5,
+      "sy": 1.5,
+      "ptype": "smd",
+      "shape": "circle",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "ref": "TP4",
+      "num": "1",
+      "idx": 0,
+      "net": "DATA_W2Z",
+      "x": 28.81,
+      "y": 21.2,
+      "sx": 1.5,
+      "sy": 1.5,
+      "ptype": "smd",
+      "shape": "circle",
+      "drill_x": 0.0,
+      "drill_y": 0.0,
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "priority": 0,
+      "clearance": 0.254,
+      "poly": [
+        [
+          0.4,
+          0.4
+        ],
+        [
+          49.6,
+          0.4
+        ],
+        [
+          49.6,
+          23.6
+        ],
+        [
+          0.4,
+          23.6
+        ]
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "net": "VBUS",
+      "layer": "F.Cu",
+      "x1": 22.5825,
+      "y1": 3.88,
+      "x2": 22.5825,
+      "y2": 1.45,
+      "w": 0.6
+    },
+    {
+      "net": "VBUS",
+      "layer": "F.Cu",
+      "x1": 22.5825,
+      "y1": 1.45,
+      "x2": 43.5825,
+      "y2": 1.45,
+      "w": 0.6
+    },
+    {
+      "net": "VBUS",
+      "layer": "F.Cu",
+      "x1": 43.5825,
+      "y1": 1.45,
+      "x2": 43.5825,
+      "y2": 3.88,
+      "w": 0.6
+    },
+    {
+      "net": "VBUS",
+      "layer": "F.Cu",
+      "x1": 22.5825,
+      "y1": 1.45,
+      "x2": 14.3,
+      "y2": 1.45,
+      "w": 0.35
+    },
+    {
+      "net": "VBUS",
+      "layer": "F.Cu",
+      "x1": 14.3,
+      "y1": 1.45,
+      "x2": 14.3,
+      "y2": 21.9,
+      "w": 0.35
+    },
+    {
+      "net": "VBUS",
+      "layer": "B.Cu",
+      "x1": 14.3,
+      "y1": 21.9,
+      "x2": 20.49,
+      "y2": 21.9,
+      "w": 0.35
+    },
+    {
+      "net": "VBUS",
+      "layer": "B.Cu",
+      "x1": 20.49,
+      "y1": 21.9,
+      "x2": 21.19,
+      "y2": 21.2,
+      "w": 0.35
+    },
+    {
+      "net": "ALIVE",
+      "layer": "F.Cu",
+      "x1": 6.4175,
+      "y1": 3.88,
+      "x2": 6.4,
+      "y2": 1.85,
+      "w": 0.25
+    },
+    {
+      "net": "ALIVE",
+      "layer": "F.Cu",
+      "x1": 27.4175,
+      "y1": 3.88,
+      "x2": 25.0,
+      "y2": 3.88,
+      "w": 0.25
+    },
+    {
+      "net": "ALIVE",
+      "layer": "B.Cu",
+      "x1": 6.4,
+      "y1": 1.85,
+      "x2": 8.43,
+      "y2": 3.88,
+      "w": 0.25
+    },
+    {
+      "net": "ALIVE",
+      "layer": "B.Cu",
+      "x1": 8.43,
+      "y1": 3.88,
+      "x2": 25.0,
+      "y2": 3.88,
+      "w": 0.25
+    },
+    {
+      "net": "D1_EN",
+      "layer": "F.Cu",
+      "x1": 6.4175,
+      "y1": 6.42,
+      "x2": 4.45,
+      "y2": 6.42,
+      "w": 0.25
+    },
+    {
+      "net": "D1_EN",
+      "layer": "F.Cu",
+      "x1": 27.4175,
+      "y1": 6.42,
+      "x2": 25.0,
+      "y2": 6.42,
+      "w": 0.25
+    },
+    {
+      "net": "D1_EN",
+      "layer": "B.Cu",
+      "x1": 4.45,
+      "y1": 6.42,
+      "x2": 25.0,
+      "y2": 6.42,
+      "w": 0.25
+    },
+    {
+      "net": "Z_RST",
+      "layer": "F.Cu",
+      "x1": 6.4175,
+      "y1": 14.04,
+      "x2": 4.45,
+      "y2": 14.04,
+      "w": 0.25
+    },
+    {
+      "net": "Z_RST",
+      "layer": "B.Cu",
+      "x1": 4.45,
+      "y1": 14.04,
+      "x2": 19.5,
+      "y2": 14.04,
+      "w": 0.25
+    },
+    {
+      "net": "Z_RST",
+      "layer": "B.Cu",
+      "x1": 19.5,
+      "y1": 14.04,
+      "x2": 19.5,
+      "y2": 8.96,
+      "w": 0.25
+    },
+    {
+      "net": "Z_RST",
+      "layer": "B.Cu",
+      "x1": 19.5,
+      "y1": 8.96,
+      "x2": 30.64,
+      "y2": 8.96,
+      "w": 0.25
+    },
+    {
+      "net": "Z_RST",
+      "layer": "B.Cu",
+      "x1": 30.64,
+      "y1": 8.96,
+      "x2": 34.1991,
+      "y2": 5.3985,
+      "w": 0.25
+    },
+    {
+      "net": "Z_BOOT",
+      "layer": "F.Cu",
+      "x1": 6.4175,
+      "y1": 16.58,
+      "x2": 4.45,
+      "y2": 16.58,
+      "w": 0.25
+    },
+    {
+      "net": "Z_BOOT",
+      "layer": "B.Cu",
+      "x1": 4.45,
+      "y1": 16.58,
+      "x2": 21.0,
+      "y2": 16.58,
+      "w": 0.25
+    },
+    {
+      "net": "Z_BOOT",
+      "layer": "B.Cu",
+      "x1": 21.0,
+      "y1": 16.58,
+      "x2": 21.0,
+      "y2": 10.4785,
+      "w": 0.25
+    },
+    {
+      "net": "Z_BOOT",
+      "layer": "B.Cu",
+      "x1": 21.0,
+      "y1": 10.4785,
+      "x2": 34.1991,
+      "y2": 10.4785,
+      "w": 0.25
+    },
+    {
+      "net": "DIAG_W2Z",
+      "layer": "F.Cu",
+      "x1": 22.5825,
+      "y1": 14.04,
+      "x2": 25.0,
+      "y2": 14.04,
+      "w": 0.25
+    },
+    {
+      "net": "DIAG_W2Z",
+      "layer": "F.Cu",
+      "x1": 43.5825,
+      "y1": 14.04,
+      "x2": 45.55,
+      "y2": 14.04,
+      "w": 0.25
+    },
+    {
+      "net": "DIAG_W2Z",
+      "layer": "B.Cu",
+      "x1": 25.0,
+      "y1": 14.04,
+      "x2": 45.55,
+      "y2": 14.04,
+      "w": 0.25
+    },
+    {
+      "net": "DIAG_Z2W",
+      "layer": "F.Cu",
+      "x1": 22.5825,
+      "y1": 16.58,
+      "x2": 25.0,
+      "y2": 16.58,
+      "w": 0.25
+    },
+    {
+      "net": "DIAG_Z2W",
+      "layer": "F.Cu",
+      "x1": 43.5825,
+      "y1": 16.58,
+      "x2": 45.55,
+      "y2": 16.58,
+      "w": 0.25
+    },
+    {
+      "net": "DIAG_Z2W",
+      "layer": "B.Cu",
+      "x1": 25.0,
+      "y1": 16.58,
+      "x2": 45.55,
+      "y2": 16.58,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_Z2W",
+      "layer": "F.Cu",
+      "x1": 6.4175,
+      "y1": 19.12,
+      "x2": 6.4,
+      "y2": 21.15,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_Z2W",
+      "layer": "F.Cu",
+      "x1": 27.4175,
+      "y1": 19.12,
+      "x2": 25.0,
+      "y2": 19.12,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_Z2W",
+      "layer": "B.Cu",
+      "x1": 6.4,
+      "y1": 21.15,
+      "x2": 6.4,
+      "y2": 19.12,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_Z2W",
+      "layer": "B.Cu",
+      "x1": 6.4,
+      "y1": 19.12,
+      "x2": 25.0,
+      "y2": 19.12,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_Z2W",
+      "layer": "B.Cu",
+      "x1": 25.0,
+      "y1": 19.12,
+      "x2": 26.27,
+      "y2": 19.12,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_Z2W",
+      "layer": "B.Cu",
+      "x1": 26.27,
+      "y1": 19.12,
+      "x2": 26.27,
+      "y2": 21.2,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_W2Z",
+      "layer": "F.Cu",
+      "x1": 22.5825,
+      "y1": 19.12,
+      "x2": 22.5825,
+      "y2": 22.0,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_W2Z",
+      "layer": "F.Cu",
+      "x1": 22.5825,
+      "y1": 22.0,
+      "x2": 23.5,
+      "y2": 22.92,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_W2Z",
+      "layer": "F.Cu",
+      "x1": 23.5,
+      "y1": 22.92,
+      "x2": 42.65,
+      "y2": 22.92,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_W2Z",
+      "layer": "F.Cu",
+      "x1": 42.65,
+      "y1": 22.92,
+      "x2": 43.5825,
+      "y2": 21.99,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_W2Z",
+      "layer": "F.Cu",
+      "x1": 43.5825,
+      "y1": 21.99,
+      "x2": 43.5825,
+      "y2": 19.12,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_W2Z",
+      "layer": "B.Cu",
+      "x1": 37.5,
+      "y1": 22.92,
+      "x2": 35.78,
+      "y2": 21.2,
+      "w": 0.25
+    },
+    {
+      "net": "DATA_W2Z",
+      "layer": "B.Cu",
+      "x1": 35.78,
+      "y1": 21.2,
+      "x2": 28.81,
+      "y2": 21.2,
+      "w": 0.25
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "x1": 22.5825,
+      "y1": 6.42,
+      "x2": 25.0,
+      "y2": 7.8,
+      "w": 0.4
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "x1": 43.5825,
+      "y1": 6.42,
+      "x2": 45.55,
+      "y2": 6.42,
+      "w": 0.4
+    }
+  ],
+  "vias": [
+    {
+      "net": "VBUS",
+      "x": 14.3,
+      "y": 21.9,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "ALIVE",
+      "x": 6.4,
+      "y": 1.85,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "ALIVE",
+      "x": 25.0,
+      "y": 3.88,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "D1_EN",
+      "x": 4.45,
+      "y": 6.42,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "D1_EN",
+      "x": 25.0,
+      "y": 6.42,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "Z_RST",
+      "x": 4.45,
+      "y": 14.04,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "Z_BOOT",
+      "x": 4.45,
+      "y": 16.58,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "DIAG_W2Z",
+      "x": 25.0,
+      "y": 14.04,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "DIAG_W2Z",
+      "x": 45.55,
+      "y": 14.04,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "DIAG_Z2W",
+      "x": 25.0,
+      "y": 16.58,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "DIAG_Z2W",
+      "x": 45.55,
+      "y": 16.58,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "DATA_Z2W",
+      "x": 6.4,
+      "y": 21.15,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "DATA_Z2W",
+      "x": 25.0,
+      "y": 19.12,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "DATA_W2Z",
+      "x": 37.5,
+      "y": 22.92,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "GND",
+      "x": 25.0,
+      "y": 7.8,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "GND",
+      "x": 45.55,
+      "y": 6.42,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "GND",
+      "x": 1.0,
+      "y": 9.0,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "GND",
+      "x": 1.0,
+      "y": 15.0,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "GND",
+      "x": 49.0,
+      "y": 9.0,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "GND",
+      "x": 49.0,
+      "y": 15.0,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "GND",
+      "x": 10.0,
+      "y": 0.85,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "GND",
+      "x": 10.0,
+      "y": 23.0,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "GND",
+      "x": 25.0,
+      "y": 11.5,
+      "size": 0.6,
+      "drill": 0.3
+    },
+    {
+      "net": "GND",
+      "x": 46.0,
+      "y": 10.0,
+      "size": 0.6,
+      "drill": 0.3
+    }
+  ]
+}
