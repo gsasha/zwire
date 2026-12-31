@@ -24,7 +24,7 @@ Stack two **Seeed XIAO ESP32-C6** boards (`Z` on top, `W` on bottom) per the ill
 - **ESPHome External Component:** Release tags (`release-v*`) bundle Z's firmware inside `components/zwire/` with no Docker or ESP-IDF needed:
   ```yaml
   external_components:
-    - source: github://gsasha/zwire@release-v1.0.0
+    - source: github://gsasha/zwire@release-v0.1.1
       components: [zwire]
 
   zwire:

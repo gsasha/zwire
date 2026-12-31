@@ -17,7 +17,7 @@ esphome:
         - output.turn_on: rf_antenna         # HIGH = external U.FL antenna
 
 external_components:
-  - source: github://gsasha/zwire@release-v1.0.0
+  - source: github://gsasha/zwire@release-v0.1.1
     components: [zwire]
 
 esp32:
